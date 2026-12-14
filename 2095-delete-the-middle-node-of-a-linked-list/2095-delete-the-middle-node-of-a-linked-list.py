@@ -4,18 +4,16 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        if head==None:
+    def deleteMiddle(self, head: ListNode | None) -> ListNode | None:
+        if head ==None or head.next==None:
             return None
-        
-        slow=head
-        pre=slow
         fast=head
+        slow=head
+        pre=head
         while fast and fast.next:
             pre=slow
             slow=slow.next
             fast=fast.next.next
-        if pre==slow:
-            return None
         pre.next=slow.next
         return head
+        
